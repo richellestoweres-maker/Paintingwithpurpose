@@ -87,10 +87,13 @@ a { color: inherit; text-decoration: none; }
   background: repeating-linear-gradient(90deg, var(--blush) 0 34px, #fff 34px 68px);
 }
 .garland { position: absolute; top: -8px; left: 0; width: 100%; height: 190px; background: url('images/garland.svg') repeat-x top center / auto 190px; pointer-events: none; z-index: 1; }
+.garland-corner { position: absolute; top: -8px; width: 200px; height: 330px; background: url('images/garland-corner.svg') no-repeat top left / contain; pointer-events: none; z-index: 2; }
+.garland-corner.left { left: -6px; }
+.garland-corner.right { right: -6px; transform: scaleX(-1); }
 .card-star { position: absolute; width: 22px; height: 22px; background: var(--gold);
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .seasonal-card {
-  position: relative; max-width: 760px; margin: 0 auto; text-align: center; background: var(--porcelain);
+  position: relative; max-width: 980px; margin: 0 auto; text-align: center; background: var(--porcelain);
   padding: 3.5rem 3rem 3rem; border: 2px solid var(--raspberry); outline: 1px solid var(--raspberry); outline-offset: -10px;
   border-radius: 40px 40px 6px 6px;
 }
@@ -177,4 +180,5 @@ a { color: inherit; text-decoration: none; }
   .garland { height: 140px; background-size: auto 140px; }
   .seasonal-card { padding: 3rem 1.5rem 2.5rem; }
   .card-star.s3, .card-star.s4 { display: none; }
+  .garland-corner { width: 120px; height: 200px; }
 }
