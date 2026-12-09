@@ -83,13 +83,10 @@ a { color: inherit; text-decoration: none; }
 
 /* Seasonal edit */
 .seasonal {
-  position: relative; padding: 10rem 2rem 4rem; overflow: hidden;
+  position: relative; padding: 12.5rem 2rem 4rem; overflow: hidden;
   background: repeating-linear-gradient(90deg, var(--blush) 0 34px, #fff 34px 68px);
 }
-.garland { position: absolute; top: -8px; left: 0; width: 100%; height: 190px; background: url('images/garland.svg') repeat-x top center / auto 190px; pointer-events: none; z-index: 1; }
-.garland-corner { position: absolute; top: -8px; width: 200px; height: 330px; background: url('images/garland-corner.svg') no-repeat top left / contain; pointer-events: none; z-index: 2; }
-.garland-corner.left { left: -6px; }
-.garland-corner.right { right: -6px; transform: scaleX(-1); }
+.garland { position: absolute; top: -8px; left: 0; width: 100%; height: 230px; background: url('images/garland.svg') repeat-x top center / auto 230px; pointer-events: none; z-index: 1; }
 .card-star { position: absolute; width: 22px; height: 22px; background: var(--gold);
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .seasonal-card {
@@ -176,9 +173,8 @@ a { color: inherit; text-decoration: none; }
   .works-grid { grid-template-columns: 1fr; }
   .works-list a:not(.link-arrow) { font-size: 1.5rem; }
   .services { grid-template-columns: 1fr; }
-  .seasonal { padding: 8.5rem 1rem 3rem; }
-  .garland { height: 140px; background-size: auto 140px; }
+  .seasonal { padding: 10rem 1rem 3rem; }
+  .garland { height: 170px; background-size: auto 170px; }
   .seasonal-card { padding: 3rem 1.5rem 2.5rem; }
   .card-star.s3, .card-star.s4 { display: none; }
-  .garland-corner { width: 120px; height: 200px; }
-}
+  }
