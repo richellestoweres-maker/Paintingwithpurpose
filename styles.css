@@ -140,41 +140,63 @@ a { color: inherit; text-decoration: none; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
-/* Tablet */
+/* Smaller screens: same layout as desktop, scaled down */
 @media (max-width: 1000px) {
-  .site-header { grid-template-columns: 1fr auto; padding: 1rem 1.5rem; }
-  .logo { grid-column: 1; grid-row: 1; text-align: left; }
-  .logo-main { font-size: 1.7rem; }
-  .menu-toggle { display: block; grid-column: 2; grid-row: 1; background: none; border: 1px solid var(--ink); padding: .5rem 1rem; font: 400 .7rem var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
-  .nav { display: none; grid-column: 1 / -1; flex-direction: column; gap: 1rem; }
-  .nav-right { justify-content: flex-start; }
-  .menu-open .nav { display: flex; }
-  .menu-open .nav-left { padding-top: 1rem; }
-  .hero { grid-template-columns: 1fr; }
-  .hero-art { height: 60vw; order: -1; }
-  .hero-text { padding: 3rem 1.5rem; }
-  .artist { grid-template-columns: 1fr 1fr; }
-  .artist-studio { display: none; }
-  .works-grid { grid-template-columns: repeat(3, 1fr); }
-  .works-list { grid-column: 1 / -1; padding: 1.5rem 0 0; flex-direction: row; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; }
-  .services { grid-template-columns: 1fr 1fr; }
-  .purpose { grid-template-columns: 1fr; text-align: center; padding: 0 1.5rem 3rem; gap: 1.2rem; }
-  .purpose-img { height: 140px; margin: 0 -1.5rem; }
-  .v-rule { width: 60px; height: 1px; margin: 0 auto; }
-  .purpose p { margin: 0 auto; }
-  .inquiries { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+  .site-header { padding: 1.2vw 2.4vw; gap: 1vw; }
+  .nav { flex-direction: column; gap: .5vw; }
+  .nav-right { align-items: flex-end; }
+  .nav a { font-size: max(7px, 1.25vw); letter-spacing: .14em; }
+  .logo-main { font-size: 3.8vw; }
+  .logo-main em { font-size: 2.6vw; }
+  .logo-sub { font-size: max(6px, 1vw); letter-spacing: .3em; margin-top: .6vw; }
+  .hero { min-height: 0; }
+  .hero-text { padding: 5vw 2.6vw 4vw; }
+  .hero h1 { font-size: 7.6vw; }
+  .rule { width: 5vw; margin: 2.4vw 0 1.6vw; }
+  .kicker, .eyebrow, .btn, .link-arrow { font-size: max(6px, 1.05vw); letter-spacing: .16em; }
+  .lede { font-size: max(8px, 1.6vw); margin: 1.6vw 0 2.2vw; }
+  .btn { padding: 1.3vw 1.8vw; }
+  .artist { min-height: 0; }
+  .artist-text { padding: 3vw 2.6vw; }
+  .artist h2 { font-size: 5.4vw; margin-top: 1vw; }
+  .artist .lede { font-size: max(8px, 1.5vw); }
+  .works { padding: 4vw 2vw 5vw; }
+  .section-title { margin-bottom: 3vw; gap: 1.6vw; }
+  .section-title span { font-size: max(7px, 1.2vw); letter-spacing: .45em; }
+  .works-grid { gap: 1.4vw; }
+  .work figcaption { font-size: max(6px, 1vw); margin-top: .8vw; }
+  .work figcaption span { font-size: max(8px, 1.5vw); }
+  .works-list { padding-left: 1vw; gap: .4vw; }
+  .works-list a:not(.link-arrow) { font-size: 2.4vw; }
+  .works-list .link-arrow { margin-top: 1vw; }
+  .seasonal { padding: 19vw 2vw 4vw; }
+  .garland { height: 19vw; background-size: auto 19vw; top: -.6vw; }
+  .seasonal-card { padding: 4.5vw 3.5vw 3.8vw; border-radius: 3vw 3vw .5vw .5vw; outline-offset: -.9vw; }
+  .card-star { width: max(8px, 1.5vw); height: max(8px, 1.5vw); }
+  .card-star.s1 { left: 2.4vw; top: 3vw; } .card-star.s2 { right: 2.4vw; top: 3vw; }
+  .card-star.s3 { left: 3.6vw; bottom: 4vw; } .card-star.s4 { right: 3.6vw; bottom: 4vw; }
+  .seasonal h2 { font-size: 6vw; margin: .6vw 0 1vw; }
+  .gold-rule { width: 14vw; margin-bottom: 1.4vw; }
+  .seasonal-sub { font-size: max(6px, 1vw); margin-bottom: 2.4vw; }
+  .spaces { padding: 6vw 2vw; }
+  .services { gap: 2.6vw; }
+  .service { padding-top: 1.6vw; }
+  .service .num { font-size: max(7px, 1.1vw); }
+  .service h3 { font-size: 2.4vw; margin: .3vw 0 .6vw; }
+  .service p:last-child { font-size: max(7px, 1.2vw); }
+  .purpose { grid-template-columns: 20vw auto 1px 1fr; gap: 2.6vw; padding-right: 3vw; min-height: 12vw; }
+  .purpose h2 { font-size: 4.4vw; }
+  .v-rule { height: 6vw; }
+  .purpose p { font-size: max(6px, .95vw); letter-spacing: .14em; }
+  .inquiries { gap: 4vw; padding: 7vw 3vw; }
+  .inquiries h2 { font-size: 4vw; margin: 1vw 0 1.6vw; }
+  .inquiry-form { gap: 1.6vw; }
+  .inquiry-form label { font-size: max(6px, .9vw); }
+  .inquiry-form input, .inquiry-form select, .inquiry-form textarea { font-size: 16px; padding: .6vw 0; }
+  .inquiry-form select { font-size: 11px; }
+  .inquiry-form textarea { height: 12vw; min-height: 48px; }
+  .form-note { font-size: max(8px, 1.4vw); }
+  .site-footer { padding: 4vw 1rem; font-size: max(8px, 1.1vw); }
+  .footer-logo { font-size: 2vw; }
+  .small { font-size: max(7px, .9vw); }
 }
-
-/* Phone */
-@media (max-width: 640px) {
-  .artist { grid-template-columns: 1fr; }
-  .artist-photo { height: 90vw; }
-  .artist-text { padding: 2.5rem 1.5rem; }
-  .works-grid { grid-template-columns: 1fr; }
-  .works-list a:not(.link-arrow) { font-size: 1.5rem; }
-  .services { grid-template-columns: 1fr; }
-  .seasonal { padding: 10rem 1rem 3rem; }
-  .garland { height: 170px; background-size: auto 170px; }
-  .seasonal-card { padding: 3rem 1.5rem 2.5rem; }
-  .card-star.s3, .card-star.s4 { display: none; }
-  }
