@@ -140,7 +140,7 @@
       <h2>Let's create<br><em>something meaningful.</em></h2>
       <p class="kicker">Commissions / Collaborations / Seasonal Windows</p>
     </div>
-    <form class="inquiry-form reveal" id="inquiry-form" data-email="">
+    <form class="inquiry-form reveal" id="inquiry-form" data-email="info@paintingwithpurpose.art">
       <label>Name<input type="text" name="name" required></label>
       <label>Email<input type="email" name="email" required></label>
       <label>I'm interested in
@@ -181,17 +181,37 @@
   }), { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Inquiry form: opens an email to Siera once her address is set in data-email
+  // Inquiry form: emails each inquiry to info@paintingwithpurpose.art and Siera's Gmail
   const form = document.getElementById('inquiry-form');
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const to = form.dataset.email;
     const note = form.querySelector('.form-note');
-    if (!to) { note.textContent = 'Online inquiries are opening soon. Thank you for your patience!'; return; }
+    const btn = form.querySelector('button');
     const d = new FormData(form);
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nInterested in: ${d.get('interest')}\n\n${d.get('message')}`;
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent('New inquiry: ' + d.get('interest'))}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Thank you! Your email app should open now.';
+    btn.disabled = true; note.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + form.dataset.email, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New inquiry: ' + d.get('interest'),
+          _replyto: d.get('email'),
+          _template: 'table',
+          _captcha: 'false',
+          _cc: 'sierastantonfa@gmail.com',
+          Name: d.get('name'),
+          Email: d.get('email'),
+          'Interested in': d.get('interest'),
+          Message: d.get('message')
+        })
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      note.textContent = 'Thank you! Siera will be in touch soon.';
+    } catch {
+      note.textContent = 'Something went wrong. Please email info@paintingwithpurpose.art';
+    }
+    btn.disabled = false;
   });
 </script>
 </body>
